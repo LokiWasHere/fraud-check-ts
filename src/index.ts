@@ -1,5 +1,3 @@
-const axios = await import("axios");
-
 import isValidIp from "./utils/isValidIp";
 
 type IpApiResponse =
@@ -58,6 +56,8 @@ export default class FraudChecker {
   }
 
   private async runApi(ip: string) {
+    const axios = await import("axios").then((module) => module.default);
+
     const isPro = Boolean(this.key);
 
     const apiLink = isPro
