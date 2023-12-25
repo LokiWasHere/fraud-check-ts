@@ -1,4 +1,4 @@
-import axios from "axios";
+const axios = await import("axios");
 
 import isValidIp from "./utils/isValidIp";
 
