@@ -1,4 +1,4 @@
-import isValidIp from "./utils/isValidIp";
+// import isValidIp from "./utils/isValidIp";
 
 type IpApiResponse =
   | {
@@ -88,9 +88,9 @@ export default class FraudChecker {
     opts: VerifyOptions
   ): Promise<VerifyResponse> {
     try {
-      if (!isValidIp(ip)) {
-        throw "invalid_ip";
-      }
+      // if (!isValidIp(ip)) {
+      //   throw "invalid_ip";
+      // }
 
       const result = await this.runApi(ip);
 
