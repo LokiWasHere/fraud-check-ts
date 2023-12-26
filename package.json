@@ -1,6 +1,6 @@
 {
   "name": "fraud-check-ts",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "This module integrates the IP-API service to analyze IP addresses and determine their potential for fraudulent activity based on a predefined list of high-risk countries. It is designed to enhance security measures for online platforms by identifying and flagging IP addresses originating from countries known for frequent online fraud.",
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
