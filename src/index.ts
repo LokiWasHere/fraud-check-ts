@@ -56,23 +56,31 @@ export default class FraudChecker {
   }
 
   private async runApi(ip: string) {
-    const axios = await import("axios").then((module) => module.default);
-
     const isPro = Boolean(this.key);
 
     const apiLink = isPro
       ? "https://pro.ip-api.com/json/"
       : "http://ip-api.com/json/";
 
-    const result = await axios<IpApiResponse>(ip, {
-      baseURL: apiLink,
-      params: {
-        key: isPro ? this.key : undefined,
-        fields: "status,countryCode,proxy,hosting,org",
-      },
-    });
+    const params = new URLSearchParams({
+      key: isPro && this.key ? this.key : "",
+      fields: "status,countryCode,proxy,hosting,org",
+    }).toString();
 
-    return result.data;
+    const url = `${apiLink}${ip}?${params}`;
+
+    try {
+      const response = await fetch(url);
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+      const data: IpApiResponse = await response.json();
+
+      return data;
+    } catch (error) {
+      console.error("Error fetching data: ", error);
+      throw error; // Rethrow the error for further handling if necessary
+    }
   }
 
   public async verify(
