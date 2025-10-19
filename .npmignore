@@ -1,0 +1,45 @@
+# Exclude source files
+src/
+test/
+*.test.ts
+*.spec.ts
+
+# Exclude config files
+tsconfig.json
+tsup.config.ts
+jest.config.js
+.eslintrc.*
+.prettierrc.*
+
+# Exclude build artifacts
+node_modules/
+coverage/
+*.tsbuildinfo
+
+# Exclude git files
+.git/
+.gitignore
+.gitattributes
+
+# Exclude IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Exclude documentation/development files
+TESTING.md
+CHANGELOG_*.md
+PROXY_BYPASS_GUIDE.md
+*.log
+
+# Exclude CI/CD files
+.github/
+.gitlab-ci.yml
+.travis.yml
+
+# Exclude misc
+.DS_Store
+Thumbs.db
+*.map

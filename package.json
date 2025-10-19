@@ -1,32 +1,67 @@
 {
   "name": "fraud-check-ts",
-  "version": "0.4.0",
-  "description": "This module integrates the IP-API service to analyze IP addresses and determine their potential for fraudulent activity based on a predefined list of high-risk countries. It is designed to enhance security measures for online platforms by identifying and flagging IP addresses originating from countries known for frequent online fraud.",
+  "version": "0.5.0",
+  "description": "A powerful TypeScript library for IP address fraud detection and validation. Detect proxies, VPNs, hosting IPs, and filter by country with support for custom whitelist rules.",
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    }
+  },
   "files": [
-    "dist"
+    "dist",
+    "README.md",
+    "LICENSE"
   ],
   "scripts": {
     "build": "tsup",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
+    "prepublishOnly": "npm run build && npm test"
   },
   "keywords": [
+    "fraud-detection",
+    "ip-validation",
     "ip-api",
-    "fraud",
-    "countries",
+    "proxy-detection",
+    "vpn-detection",
+    "country-filter",
+    "security",
     "typescript",
-    "node"
+    "ip-check",
+    "fraud-prevention",
+    "ip-geolocation",
+    "hosting-detection",
+    "icloud-relay",
+    "cloudflare-warp"
   ],
   "author": "FahDev",
   "license": "ISC",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/LokiWasHere/fraud-check-ts.git"
+  },
+  "bugs": {
+    "url": "https://github.com/LokiWasHere/fraud-check-ts/issues"
+  },
+  "homepage": "https://github.com/LokiWasHere/fraud-check-ts#readme",
+  "engines": {
+    "node": ">=14.0.0"
+  },
   "dependencies": {
     "ts-node": "^10.9.2",
     "typescript": "^5.3.3"
   },
   "devDependencies": {
+    "@types/jest": "^30.0.0",
+    "jest": "^30.2.0",
     "node-ts": "^6.0.1",
+    "ts-jest": "^29.4.5",
     "tsup": "^8.0.1"
   }
 }
